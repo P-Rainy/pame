@@ -1,0 +1,824 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #FFD6D0;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* 首页样式 */
+.page-home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #FFD6D0 0%, #FFE4E1 50%, #FFF0F5 100%);
+    padding: 40px 20px;
+}
+
+.home-title {
+    font-size: 28px;
+    color: #8B7B7B;
+    margin-bottom: 40px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.home-pet-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.home-circle {
+    width: 240px;
+    height: 240px;
+    background: linear-gradient(145deg, #ffffff, #f5f0f0);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(139, 123, 123, 0.2), inset 0 0 30px rgba(255, 214, 208, 0.5);
+    overflow: hidden;
+}
+
+.home-pet-image {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.home-button-area {
+    margin-bottom: 30px;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #FFB5A7, #F8AD9D);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    font-size: 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 181, 167, 0.5);
+    transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 181, 167, 0.6);
+}
+
+.home-footer {
+    position: fixed;
+    bottom: 20px;
+    text-align: center;
+    color: #B8A5A5;
+    font-size: 14px;
+}
+
+/* 捏宠页面样式 */
+.page-create {
+    background: linear-gradient(180deg, #FFE4E1 0%, #FFF0F5 100%);
+    padding-bottom: 40px;
+}
+
+.create-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.9);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #8B7B7B;
+    padding: 5px 15px;
+}
+
+.create-title {
+    font-size: 18px;
+    color: #8B7B7B;
+    font-weight: 600;
+}
+
+.create-pet-show {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.pet-show-container {
+    width: 250px;
+    height: 250px;
+    background: linear-gradient(135deg, #fff8f0 0%, #ffffff 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1), inset 0 0 30px rgba(255,182,193,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.pet-show-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,182,193,0.3) 0%, transparent 50%);
+}
+
+.current-pet {
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    object-fit: cover;
+    animation: petBounce 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+    z-index: 2;
+    position: relative;
+}
+
+@keyframes petBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.05); }
+}
+
+.create-options {
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.option-title {
+    text-align: center;
+    color: #8B7B7B;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.option-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-item {
+    background: #FFF5F3;
+    border-radius: 15px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.option-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255,181,167,0.3);
+}
+
+.option-item.selected {
+    border-color: #FFB5A7;
+    background: #FFF0F5;
+}
+
+.option-item span {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.option-item p {
+    font-size: 12px;
+    color: #8B7B7B;
+}
+
+.confirm-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #FFB5A7, #F8AD9D);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255,181,167,0.4);
+}
+
+/* 关卡主界面 */
+.page-game {
+    background: linear-gradient(180deg, #FFE4E1 0%, #FFF0F5 100%);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.game-title {
+    font-size: 18px;
+    color: #8B7B7B;
+    font-weight: 600;
+}
+
+.game-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    font-size: 14px;
+    color: #8B7B7B;
+}
+
+.game-pet-area {
+    padding: 20px;
+    text-align: center;
+}
+
+.game-pet {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.pet-display {
+    font-size: 100px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.pet-bubble {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #8B7B7B;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    white-space: nowrap;
+}
+
+.pet-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid white;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.action-btn {
+    background: white;
+    border: none;
+    padding: 15px 10px;
+    font-size: 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    color: #8B7B7B;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,181,167,0.3);
+}
+
+.progress-bars {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.progress-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #8B7B7B;
+}
+
+.progress-item:last-child {
+    margin-bottom: 0;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #F5F0F0;
+    border-radius: 4px;
+    margin-left: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFB5A7, #F8AD9D);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-fill.mood {
+    background: linear-gradient(90deg, #FFD6D0, #FFB5A7);
+}
+
+.game-menu {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 0 20px 20px;
+}
+
+.menu-btn {
+    background: white;
+    border: none;
+    padding: 15px 5px;
+    font-size: 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    color: #8B7B7B;
+}
+
+/* 小游戏界面 */
+.page-minigames {
+    background: linear-gradient(180deg, #FFE4E1 0%, #FFF0F5 100%);
+}
+
+.minigame-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.95);
+}
+
+.minigame-title {
+    font-size: 18px;
+    color: #8B7B7B;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.minigame-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 30px 20px;
+}
+
+.minigame-item {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.minigame-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255,181,167,0.3);
+}
+
+.minigame-icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.minigame-name {
+    font-size: 14px;
+    color: #8B7B7B;
+}
+
+/* 消消乐 */
+.elimination-container {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.elimination-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.elimination-cell {
+    width: 50px;
+    height: 50px;
+    background: #FFF5F3;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.elimination-cell:hover {
+    transform: scale(1.05);
+}
+
+.elimination-cell.selected {
+    border-color: #FFB5A7;
+    background: #FFF0F5;
+}
+
+.elimination-cell.matched {
+    animation: matchPulse 0.3s ease;
+}
+
+@keyframes matchPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); opacity: 0.5; }
+    100% { transform: scale(1); }
+}
+
+.elimination-info {
+    text-align: center;
+    padding: 20px;
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #FFB5A7, #F8AD9D);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* 钢琴块 */
+.piano-container {
+    position: relative;
+    height: calc(100vh - 150px);
+}
+
+.piano-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 100px;
+    background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+    overflow: hidden;
+}
+
+.piano-block {
+    position: absolute;
+    width: 25%;
+    height: 80px;
+    background: linear-gradient(180deg, #FFB5A7, #F8AD9D);
+    border-radius: 5px;
+}
+
+.piano-block:nth-child(2n) {
+    background: linear-gradient(180deg, #FFD6D0, #FFCEC4);
+}
+
+.piano-block:nth-child(3n) {
+    background: linear-gradient(180deg, #C9B1FF, #B4A0FF);
+}
+
+.piano-block:nth-child(4n) {
+    background: linear-gradient(180deg, #A8E6CF, #8DD9B8);
+}
+
+.piano-keys {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    display: flex;
+    background: #333;
+}
+
+.piano-key {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    background: #444;
+    border: 2px solid #333;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.piano-key:active, .piano-key.active {
+    background: #FFB5A7;
+    color: white;
+}
+
+/* 做饭 */
+.cooking-container {
+    padding: 20px;
+    text-align: center;
+}
+
+.cooking-pot {
+    font-size: 100px;
+    margin-bottom: 20px;
+}
+
+.cooking-ingredients {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.ingredient {
+    font-size: 36px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.ingredient:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255,181,167,0.3);
+}
+
+.cooking-result {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #8B7B7B;
+}
+
+.cooking-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.cooking-btn {
+    background: linear-gradient(135deg, #FFB5A7, #F8AD9D);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 14px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* 换装 */
+.dressup-container {
+    padding: 20px;
+    text-align: center;
+}
+
+.dressup-pet {
+    font-size: 120px;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+.dressup-pet .accessory {
+    position: absolute;
+    top: -20px;
+    font-size: 40px;
+}
+
+.dressup-pet .expression {
+    position: absolute;
+    bottom: 20px;
+    right: 10px;
+    font-size: 30px;
+}
+
+.dressup-options {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.dressup-category {
+    margin-bottom: 20px;
+}
+
+.dressup-category:last-child {
+    margin-bottom: 0;
+}
+
+.category-title {
+    font-size: 14px;
+    color: #8B7B7B;
+    margin-bottom: 10px;
+}
+
+.dressup-items {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.dressup-item {
+    font-size: 30px;
+    width: 60px;
+    height: 60px;
+    background: #FFF5F3;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dressup-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255,181,167,0.3);
+}
+
+/* 任务 */
+.tasks-container {
+    padding: 20px;
+}
+
+.task-item {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-name {
+    font-size: 14px;
+    color: #8B7B7B;
+    font-weight: 600;
+}
+
+.task-desc {
+    font-size: 12px;
+    color: #B8A5A5;
+}
+
+.task-progress {
+    font-size: 12px;
+    color: #8B7B7B;
+}
+
+.task-reward {
+    font-size: 12px;
+    color: #FFB5A7;
+}
+
+.task-btn {
+    background: linear-gradient(135deg, #FFB5A7, #F8AD9D);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 12px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+/* 背包 */
+.backpack-tabs {
+    display: flex;
+    padding: 15px 20px;
+    gap: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: white;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    color: #8B7B7B;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #FFB5A7, #F8AD9D);
+    color: white;
+}
+
+.backpack-container {
+    padding: 0 20px 20px;
+}
+
+.backpack-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.backpack-item {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    font-size: 30px;
+}
+
+/* 设置 */
+.settings-container {
+    padding: 20px;
+}
+
+.setting-item {
+    background: white;
+    border-radius: 15px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-btn {
+    background: #E8E0E0;
+    color: #8B7B7B;
+    border: none;
+    padding: 8px 20px;
+    font-size: 12px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.setting-reset-btn {
+    background: none;
+    border: none;
+    color: #FF6B6B;
+    font-size: 14px;
+    cursor: pointer;
+}

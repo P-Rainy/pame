@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伴宠小游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 首页 -->
+    <div class="page page-home active">
+        <div class="home-title">🐾 伴宠小屋 🐾</div>
+        <div class="home-pet-container">
+            <div class="home-circle">
+                <img class="home-pet-image" src="https://img.freepik.com/free-vector/cute-cat-illustration_1308-176024.jpg?w=400" alt="可爱猫咪">
+            </div>
+        </div>
+        <div class="home-button-area">
+            <button class="start-btn" onclick="goToCreatePet()">开始游戏</button>
+        </div>
+        <div class="home-footer">
+            宠物需要被陪伴～
+        </div>
+    </div>
+
+    <!-- 捏宠创建页 -->
+    <div class="page page-create">
+        <div class="create-header">
+            <button class="back-btn" onclick="goHome()">←</button>
+            <div class="create-title">创建你的宠物</div>
+            <div class="create-title"></div>
+        </div>
+        <div class="create-pet-show">
+            <div class="pet-show-container">
+                <img class="current-pet" src="https://neeko-copilot.bytedance.net/api/text2image?prompt=cute%20cartoon%20cat%20sitting%20kawaii%20style%20fluffy%20white%20background&image_size=square" alt="current pet">
+            </div>
+        </div>
+        <div class="pet-name-create" style="text-align:center; font-size:24px; color:#ff69b4; font-weight:bold; margin-bottom:20px;">小猫咪</div>
+        <div class="create-options">
+            <div class="option-title">选择宠物类型</div>
+            <div class="option-grid">
+                <div class="option-item selected" onclick="selectPet(0)"><span>🐱</span><p>猫咪</p></div>
+                <div class="option-item" onclick="selectPet(1)"><span>🐶</span><p>狗狗</p></div>
+                <div class="option-item" onclick="selectPet(2)"><span>🐰</span><p>兔子</p></div>
+                <div class="option-item" onclick="selectPet(3)"><span>🐹</span><p>仓鼠</p></div>
+                <div class="option-item" onclick="selectPet(4)"><span>🐢</span><p>乌龟</p></div>
+                <div class="option-item" onclick="selectPet(5)"><span>🦊</span><p>狐狸</p></div>
+                <div class="option-item" onclick="selectPet(6)"><span>🐼</span><p>熊猫</p></div>
+                <div class="option-item" onclick="selectPet(7)"><span>🐧</span><p>企鹅</p></div>
+                <div class="option-item" onclick="selectPet(8)"><span>🐬</span><p>海豚</p></div>
+                <div class="option-item" onclick="selectPet(9)"><span>🐨</span><p>树懒</p></div>
+                <div class="option-item" onclick="selectPet(10)"><span>🦙</span><p>羊驼</p></div>
+                <div class="option-item" onclick="selectPet(11)"><span>🐸</span><p>青蛙</p></div>
+            </div>
+            <button class="confirm-btn" onclick="confirmCreatePet()">选择这只！</button>
+        </div>
+    </div>
+
+    <!-- 关卡主界面 -->
+    <div class="page page-game">
+        <div class="game-header">
+            <div class="game-title">🐾 伴宠小屋 🐾</div>
+            <div class="game-stats">
+                <span class="stat">💕 <span id="intimacy">0</span></span>
+                <span class="stat">😊 <span id="mood">100</span></span>
+                <span class="stat">🐚 <span id="shells">0</span></span>
+            </div>
+        </div>
+        <div class="game-pet-area">
+            <div class="game-pet" id="gamePet">
+                <div class="pet-display">🐱</div>
+                <div class="pet-bubble" id="petBubble">主人～你好呀！</div>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn" onclick="feedPet()">🍖 喂养</button>
+                <button class="action-btn" onclick="bathePet()">🛁 洗澡</button>
+                <button class="action-btn" onclick="cleanPet()">🧹 清理</button>
+                <button class="action-btn" onclick="playWithPet()">🎾 玩耍</button>
+            </div>
+            <div class="progress-bars">
+                <div class="progress-item">
+                    <span>💕 亲密度</span>
+                    <div class="progress-bar"><div class="progress-fill" id="intimacyBar" style="width:0%"></div></div>
+                </div>
+                <div class="progress-item">
+                    <span>� 心情值</span>
+                    <div class="progress-bar"><div class="progress-fill mood" id="moodBar" style="width:100%"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="game-menu">
+            <button class="menu-btn" onclick="showMiniGames()">� 小游戏</button>
+            <button class="menu-btn" onclick="showTasks()">� 任务</button>
+            <button class="menu-btn" onclick="showBackpack()">🎒 背包</button>
+            <button class="menu-btn" onclick="showSettings()">⚙️ 设置</button>
+        </div>
+    </div>
+
+    <!-- 小游戏界面 -->
+    <div class="page page-minigames">
+        <div class="minigame-header">
+            <button class="back-btn" onclick="goToGame()">←</button>
+            <div class="minigame-title">🎮 小游戏</div>
+        </div>
+        <div class="minigame-grid">
+            <div class="minigame-item" onclick="startEliminationGame()">
+                <div class="minigame-icon">🔄</div>
+                <div class="minigame-name">宠物消消乐</div>
+            </div>
+            <div class="minigame-item" onclick="startPianoGame()">
+                <div class="minigame-icon">🎹</div>
+                <div class="minigame-name">宠物钢琴块</div>
+            </div>
+            <div class="minigame-item" onclick="startCookingGame()">
+                <div class="minigame-icon">�</div>
+                <div class="minigame-name">宠物做饭</div>
+            </div>
+            <div class="minigame-item" onclick="showDressUp()">
+                <div class="minigame-icon">👗</div>
+                <div class="minigame-name">一键换装</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 宠物消消乐 -->
+    <div class="page page-elimination">
+        <div class="game-header">
+            <button class="back-btn" onclick="goToMiniGames()">←</button>
+            <div class="game-title">🔄 宠物消消乐</div>
+            <div class="game-stats">
+                <span class="stat">🏆 <span id="eliminationScore">0</span></span>
+            </div>
+        </div>
+        <div class="elimination-container">
+            <div class="elimination-grid" id="eliminationGrid"></div>
+        </div>
+        <div class="elimination-info">
+            <button class="restart-btn" onclick="initEliminationGame()">重新开始</button>
+        </div>
+    </div>
+
+    <!-- 宠物钢琴块 -->
+    <div class="page page-piano">
+        <div class="game-header">
+            <button class="back-btn" onclick="stopPianoGame(); goToMiniGames()">←</button>
+            <div class="game-title">🎹 宠物钢琴块</div>
+            <div class="game-stats">
+                <span class="stat">🏆 <span id="pianoScore">0</span></span>
+            </div>
+        </div>
+        <div class="piano-container">
+            <div class="piano-track" id="pianoTrack">
+                <div class="piano-blocks" id="pianoBlocks"></div>
+            </div>
+            <div class="piano-keys">
+                <div class="piano-key" data-key="a" onclick="hitPianoKey(0)">A</div>
+                <div class="piano-key" data-key="s" onclick="hitPianoKey(1)">S</div>
+                <div class="piano-key" data-key="d" onclick="hitPianoKey(2)">D</div>
+                <div class="piano-key" data-key="f" onclick="hitPianoKey(3)">F</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 宠物做饭 -->
+    <div class="page page-cooking">
+        <div class="game-header">
+            <button class="back-btn" onclick="goToMiniGames()">←</button>
+            <div class="game-title">🍳 宠物做饭</div>
+            <div class="game-stats">
+                <span class="stat">🐚 <span id="cookingShells">0</span></div>
+        </div>
+        <div class="cooking-container">
+            <div class="cooking-pot" id="cookingPot">�</div>
+            <div class="cooking-ingredients">
+                <div class="ingredient" onclick="addIngredient('🍅')">🍅</div>
+                <div class="ingredient" onclick="addIngredient('🥕')">🥕</div>
+                <div class="ingredient" onclick="addIngredient('�')">�</div>
+                <div class="ingredient" onclick="addIngredient('�')">�</div>
+                <div class="ingredient" onclick="addIngredient('🍜')">🍜</div>
+                <div class="ingredient" onclick="addIngredient('�')">�</div>
+                <div class="ingredient" onclick="addIngredient('🥬')">🥬</div>
+                <div class="ingredient" onclick="addIngredient('🍗')">🍗</div>
+            </div>
+            <div class="cooking-result" id="cookingResult">点击食材开始烹饪～</div>
+            <div class="cooking-actions">
+                <button class="cooking-btn" onclick="cookDish()">🍳 烹饪</button>
+                <button class="cooking-btn" onclick="clearPot()">🗑️ 清空</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 一键换装 -->
+    <div class="page page-dressup">
+        <div class="game-header">
+            <button class="back-btn" onclick="goToMiniGames()">←</button>
+            <div class="game-title">👗 一键换装</div>
+        </div>
+        <div class="dressup-container">
+            <div class="dressup-pet" id="dressupPet">🐱</div>
+            <div class="dressup-options">
+                <div class="dressup-category">
+                    <div class="category-title">头饰</div>
+                    <div class="dressup-items">
+                        <div class="dressup-item" onclick="changeAccessory('👑')">👑</div>
+                        <div class="dressup-item" onclick="changeAccessory('🎀')">🎀</div>
+                        <div class="dressup-item" onclick="changeAccessory('🎩')">🎩</div>
+                        <div class="dressup-item" onclick="changeAccessory('🌸')">🌸</div>
+                    </div>
+                </div>
+                <div class="dressup-category">
+                    <div class="category-title">表情</div>
+                    <div class="dressup-items">
+                        <div class="dressup-item" onclick="changeExpression('😊')">😊</div>
+                        <div class="dressup-item" onclick="changeExpression('�')">�</div>
+                        <div class="dressup-item" onclick="changeExpression('😴')">😴</div>
+                        <div class="dressup-item" onclick="changeExpression('🥰')">🥰</div>
+                    </div>
+                </div>
+                <div class="dressup-category">
+                    <div class="category-title">服装</div>
+                    <div class="dressup-items">
+                        <div class="dressup-item" onclick="changeCloth('👔')">👔</div>
+                        <div class="dressup-item" onclick="changeCloth('👗')">👗</div>
+                        <div class="dressup-item" onclick="changeCloth('🎀')">🎀</div>
+                        <div class="dressup-item" onclick="changeCloth('🧥')">🧥</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 任务界面 -->
+    <div class="page page-tasks">
+        <div class="game-header">
+            <button class="back-btn" onclick="goToGame()">←</button>
+            <div class="game-title">📋 任务中心</div>
+        </div>
+        <div class="tasks-container">
+            <div class="task-item" id="task1">
+                <div class="task-info">
+                    <div class="task-name">摸摸头</div>
+                    <div class="task-desc">抚摸宠物 1 次</div>
+                </div>
+                <div class="task-progress"><span id="task1Progress">0</span>/1</div>
+                <div class="task-reward">🐚 ×5</div>
+                <button class="task-btn" onclick="claimTask(1)">领取</button>
+            </div>
+            <div class="task-item" id="task2">
+                <div class="task-info">
+                    <div class="task-name">饱饱的</div>
+                    <div class="task-desc">喂养宠物 3 次</div>
+                </div>
+                <div class="task-progress"><span id="task2Progress">0</span>/3</div>
+                <div class="task-reward">🐚 ×10</div>
+                <button class="task-btn" onclick="claimTask(2)">领取</button>
+            </div>
+            <div class="task-item" id="task3">
+                <div class="task-info">
+                    <div class="task-name">游戏达人</div>
+                    <div class="task-desc">完成小游戏 1 次</div>
+                </div>
+                <div class="task-progress"><span id="task3Progress">0</span>/1</div>
+                <div class="task-reward">🐚 ×15</div>
+                <button class="task-btn" onclick="claimTask(3)">领取</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 背包界面 -->
+    <div class="page page-backpack">
+        <div class="game-header">
+            <button class="back-btn" onclick="goToGame()">←</button>
+            <div class="game-title">🎒 背包</div>
+        </div>
+        <div class="backpack-tabs">
+            <button class="tab-btn active" onclick="showBackpackTab('food')">🍖 食物</button>
+            <button class="tab-btn" onclick="showBackpackTab('items')">🎁 物品</button>
+            <button class="tab-btn" onclick="showBackpackTab('furniture')">🏠 家具</button>
+        </div>
+        <div class="backpack-container" id="backpackContainer">
+            <div class="backpack-grid" id="backpackGrid"></div>
+        </div>
+    </div>
+
+    <!-- 设置界面 -->
+    <div class="page page-settings">
+        <div class="game-header">
+            <button class="back-btn" onclick="goToGame()">←</button>
+            <div class="game-title">⚙️ 设置</div>
+        </div>
+        <div class="settings-container">
+            <div class="setting-item">
+                <span>音乐</span>
+                <button class="toggle-btn" id="musicToggle" onclick="toggleMusic()">关</button>
+            </div>
+            <div class="setting-item">
+                <span>音效</span>
+                <button class="toggle-btn" id="soundToggle" onclick="toggleSound()">关</button>
+            </div>
+            <div class="setting-item">
+                <button class="setting-reset-btn" onclick="resetGame()">重置游戏数据</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
